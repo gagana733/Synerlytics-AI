@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synerlytics AI | Drug Combination Research Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">✦ Synerlytics <span>AI</span></a>
+    <span class="tag">RESEARCH PROTOTYPE</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">COMPUTATIONAL ONCOLOGY · EDUCATIONAL DEMO</div>
+      <h1>Explore drug combination<br><em>interaction patterns.</em></h1>
+      <p class="lead">A student project demonstrating data preprocessing and machine-learning regression for drug-combination synergy analysis.</p>
+      <div class="notice"><strong>Important:</strong> The included sample records are synthetic. This tool is not clinically validated and must not be used to select, combine, or change medicines.</div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="panel-heading"><div><span class="step">01 / INPUT</span><h2>Combination explorer</h2></div><span class="spark">✳</span></div>
+        <form id="predict-form">
+          <label>Drug A<input id="drug_a" name="drug_a" placeholder="e.g. Drug Alpha" required></label>
+          <label>Drug B<input id="drug_b" name="drug_b" placeholder="e.g. Drug Beta" required></label>
+          <label>Cell line / context<input id="cell_line" name="cell_line" value="General" placeholder="e.g. Example-Cell-1"></label>
+          <div class="two">
+            <label>Dose A <small>(arbitrary demo units)</small><input id="dose_a" type="number" min="0.01" max="100" step="0.01" value="1" required></label>
+            <label>Dose B <small>(arbitrary demo units)</small><input id="dose_b" type="number" min="0.01" max="100" step="0.01" value="1" required></label>
+          </div>
+          <button type="submit" id="submit">Estimate interaction <span>↗</span></button>
+        </form>
+        <p class="micro">Use any labels for demonstration. Unknown labels are handled by the model's one-hot encoder.</p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading"><div><span class="step">02 / OUTPUT</span><h2>Model response</h2></div><span class="status"><i></i> MODEL READY</span></div>
+        <div id="empty-state" class="empty">
+          <div class="orbit">✳</div>
+          <h3>Awaiting a combination</h3>
+          <p>Enter two drug labels to generate an illustrative model estimate.</p>
+        </div>
+        <div id="result" class="result hidden">
+          <div class="score-label">PREDICTED SYNERGY SCORE</div>
+          <div class="score" id="score">—</div>
+          <div class="interpretation" id="interpretation"></div>
+          <div class="meter"><div id="meter-fill"></div></div>
+          <p class="warning" id="warning"></p>
+        </div>
+        <div id="error" class="error hidden"></div>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div class="panel info-panel">
+        <span class="step">03 / METHODOLOGY</span><h2>How the prototype works</h2>
+        <div class="method-grid">
+          <div><b>01</b><h3>Input features</h3><p>Drug labels, context label, and two numeric dose inputs.</p></div>
+          <div><b>02</b><h3>Preprocessing</h3><p>Median imputation for numeric values and one-hot encoding for categories.</p></div>
+          <div><b>03</b><h3>Regression</h3><p>A Random Forest regressor estimates a continuous demonstration score.</p></div>
+        </div>
+      </div>
+      <div class="panel stats-panel">
+        <span class="step">DATASET STATUS</span><h2>Demo data</h2>
+        <div class="stat" id="rows">— <small>synthetic rows</small></div>
+        <p id="model-name">Loading model details…</p>
+        <p class="micro">Model metrics are calculated from a hold-out split of synthetic sample data and are not evidence of real-world performance.</p>
+        <a href="/api/dataset" target="_blank">View sample dataset ↗</a>
+      </div>
+    </section>
+    <footer>SYNERLYTICS AI <span>Student research prototype · Not for medical use</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
